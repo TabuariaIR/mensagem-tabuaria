@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sua Mensagem de Hoje • Tabuaria I.R</title>
+  <style>
+    :root {
+      --fundo-topo: #f5f0eb;
+      --fundo-base: #e6dcd1;
+      --cartao: #ffffff;
+      --destaque: #8c5a3c;
+      --destaque-hover: #73482f;
+      --tag-fundo: #f5ebe4;
+      --texto-principal: #2c241e;
+      --texto-suave: #7a6b60;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, var(--fundo-topo) 0%, var(--fundo-base) 100%);
+      color: var(--texto-principal);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--cartao);
+      max-width: 420px;
+      width: 100%;
+      padding: 36px 28px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--destaque);
+      background: var(--tag-fundo);
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 24px;
+    }
+
+    .mensagem {
+      font-size: 22px;
+      line-height: 1.5;
+      font-weight: 600;
+      color: var(--texto-principal);
+      margin-bottom: 16px;
+    }
+
+    .autor {
+      font-size: 14px;
+      color: var(--texto-suave);
+      font-style: italic;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      background: var(--destaque);
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: var(--destaque-hover);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    footer {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--texto-suave);
+      text-align: center;
+    }
+
+    .links-rodape {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .link-insta {
+      color: var(--destaque);
+      text-decoration: none;
+      font-weight: 600;
+      width: 100%;
+      margin-bottom: 2px;
+    }
+
+    .btn-whats {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 50px;
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      background: rgba(37, 211, 102, 0.1);
+      color: #128c7e;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 12px;
+      transition: background 0.2s;
+    }
+
+    .btn-whats:hover {
+      background: rgba(37, 211, 102, 0.2);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="card">
+    <span class="tag">Mensagem de Hoje</span>
+    <p class="mensagem" id="texto"></p>
+    <p class="autor" id="autor"></p>
+    <button class="btn" onclick="sortearMensagem()">Sortear outra</button>
+  </main>
+
+  <footer>
+    <span>Feito com carinho</span>
+    <div class="links-rodape">
+      <a class="link-insta" href="https://www.instagram.com/tabuaria_i.r?bqrl=MWpuaXNibWh4eHpleQ==" target="_blank" rel="noopener">
+        @tabuaria_i.r
+      </a>
+
+      <a class="btn-whats" href="https://wa.me/5514998417576?text=Oi!%20Escanei%20o%20QR%20Code%20na%20feira%20e%20vim%20conhecer%20o%20trabalho%20de%20voc%C3%AAs." target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.281.5-.141.172-.297.375-.422.5-.141.141-.297.297-.125.594.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.313 2.375 1.469.297.156.469.125.641-.078.172-.203.734-.859.938-1.156.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.141.5.219.578.344.078.125.078.734-.172 1.438z"/>
+        </svg>
+        (14) 99841-7576
+      </a>
+
+      <a class="btn-whats" href="https://wa.me/5514997285342?text=Oi!%20Escanei%20o%20QR%20Code%20na%20feira%20e%20vim%20conhecer%20o%20trabalho%20de%20voc%C3%AAs." target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.313-5-4.375-5.156-4.578-.156-.203-1.234-1.641-1.234-3.125s.781-2.219 1.063-2.516c.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.141.328-.281.5-.141.172-.297.375-.422.5-.141.141-.297.297-.125.594.172.297.766 1.266 1.641 2.047 1.125 1 2.078 1.313 2.375 1.469.297.156.469.125.641-.078.172-.203.734-.859.938-1.156.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.141.5.219.578.344.078.125.078.734-.172 1.438z"/>
+        </svg>
+        (14) 99728-5342
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    const mensagens = [
+      { texto: "Grandes conquistas começam com pequenos passos dados com constância.", autor: "Reflexão" },
+      { texto: "A gratidão transforma o que já temos em mais do que o suficiente.", autor: "Reflexão" },
+      { texto: "Não tenha pressa, mas também não pare. O seu esforço diário está construindo o amanhã.", autor: "Motivação" },
+      { texto: "Que a paz guie as suas escolhas e a coragem acompanhe cada novo recomeço.", autor: "Fé & Propósito" },
+      { texto: "Mesmo nos dias nublados, o trabalho bem feito abre caminho para bons frutos.", autor: "Reflexão" },
+      { texto: "Acredite no processo: o que é feito com dedicação e honestidade sempre prospera.", autor: "Motivação" },
+      { texto: "Respire fundo. Tudo o que você precisa para vencer o dia de hoje já está dentro de você.", autor: "Inspiração" },
+      { texto: "Onde há fé, trabalho e paciência, sempre existe um caminho.", autor: "Fé & Propósito" },
+      { texto: "Você já superou dias que achou que não conseguiria. Confie na sua força.", autor: "Motivação" },
+      { texto: "Um coração grato atrai paz até nos momentos mais corridos.", autor: "Fé & Propósito" },
+      { texto: "Não compare o seu capítulo 1 com o capítulo 20 de outra pessoa. Siga no seu ritmo.", autor: "Reflexão" },
+      { texto: "Fazer o bem sem esperar nada em troca sempre encontra um jeito de voltar para você.", autor: "Inspiração" },
+      { texto: "Quando o cansaço bater, aprenda a descansar — não a desistir.", autor: "Motivação" },
+      { texto: "Cada manhã é uma nova chance de escrever uma história melhor do que a de ontem.", autor: "Fé & Propósito" },
+      { texto: "A verdadeira riqueza está nas pessoas que caminham com você e na paz de deitar a cabeça no travesseiro.", autor: "Reflexão" },
+      { texto: "Pequenos gestos de gentileza podem mudar completamente o dia de alguém.", autor: "Inspiração" },
+      { texto: "O que hoje parece difícil, amanhã será o motivo do seu orgulho.", autor: "Motivação" },
+      { texto: "Coloque amor no que você faz e o resultado sempre vai aparecer.", autor: "Reflexão" },
+      { texto: "Que nunca falte saúde para trabalhar, sabedoria para escolher e motivos para sorrir.", autor: "Fé & Propósito" },
+      { texto: "A persistência realiza o que a pressa tenta atropelar.", autor: "Motivação" },
+      { texto: "Nem tudo sai como planejamos, mas muitas vezes sai melhor do que imaginávamos.", autor: "Fé & Propósito" },
+      { texto: "Valorize quem te apoia nos dias comuns, não só nas grandes vitórias.", autor: "Reflexão" },
+      { texto: "A coragem não é a ausência de medo, mas a decisão de seguir em frente mesmo assim.", autor: "Inspiração" },
+      { texto: "Plante paciência e dedicação hoje; a colheita certa sempre chega na hora certa.", autor: "Fé & Propósito" },
+      { texto: "Um sorriso sincero e uma palavra boa custam zero e valem muito.", autor: "Inspiração" }
+    ];
+
+    let ultimoIndice = -1;
+
+    function sortearMensagem() {
+      let indice;
+      do {
+        indice = Math.floor(Math.random() * mensagens.length);
+      } while (indice === ultimoIndice && mensagens.length > 1);
+
+      ultimoIndice = indice;
+      document.getElementById("texto").textContent = `"${mensagens[indice].texto}"`;
+      document.getElementById("autor").textContent = `— ${mensagens[indice].autor}`;
+    }
+
+    sortearMensagem();
+  </script>
+
+</body>
+</html>
